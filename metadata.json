@@ -1,0 +1,6 @@
+{
+  "name": "Sola Printing, Design & Advertising",
+  "description": "Professional web presence featuring service catalog, interactive portfolio, and a smart, multistep printing quote builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
