@@ -36,7 +36,7 @@ export default function Portfolio({ lang, t }: PortfolioProps) {
       client: 'Monolith studio',
       desc: lang === 'am' ? 'በጥንቃቄ ዲዛይን ተደርጎ በልዩ ሙጫ እና ክር የተሰፋ ውብ የስዕል እና ጥበብ መፅሃፍ።' : 'Thread-sewn open spine perfect bound aesthetic portfolio showcase. Heavy raw grey board covers embedded with debossed white ink typography.',
       specs: lang === 'am' ? 'A4 የቁም መጽሃፍ ፣ 160 ገፆች ፣ በከፍተኛ ክር በተሸመነ ስራ የተሰፋ' : 'A4 Portrait, 160 pages 150gsm uncoated stock, Thread stitching',
-      tags: lang === 'am' ? ['ቡክሌት', 'ተፈጥሯዊ ካርቶን', 'ክር ስፌት'] : ['Booklet', 'Raw Greyboard', 'Debossing', 'Smyth Sewn']
+      tags: lang === 'am' ? ['बुक्लेट', 'ተፈጥሯዊ ካርቶን', 'ክር ስፌት'] : ['Booklet', 'Raw Greyboard', 'Debossing', 'Smyth Sewn']
     },
     'p3': {
       title: lang === 'am' ? 'የቨርዳንት ካፌ ሙሉ መለያዎች' : 'Verdant Artisan Café Collateral',
@@ -73,7 +73,7 @@ export default function Portfolio({ lang, t }: PortfolioProps) {
   );
 
   return (
-    <section id="portfolio" className="py-24 bg-white relative">
+    <section id="portfolio" className="py-24 bg-white dark:bg-zinc-950 relative transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
@@ -81,10 +81,10 @@ export default function Portfolio({ lang, t }: PortfolioProps) {
           <span className="text-xs font-bold font-mono tracking-widest text-magenta-500 uppercase">
             {t.portfolioSubtitle}
           </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-zinc-50 tracking-tight">
             {t.portfolioTitle}
           </h2>
-          <p className="text-gray-600 text-base">
+          <p className="text-gray-600 dark:text-zinc-350 text-base">
             {t.portfolioParagraph}
           </p>
         </div>
@@ -98,8 +98,8 @@ export default function Portfolio({ lang, t }: PortfolioProps) {
               onClick={() => setSelectedFilter(f.id as any)}
               className={`px-4.5 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer ${
                 selectedFilter === f.id
-                  ? 'bg-gray-900 text-white shadow-sm'
-                  : 'bg-gray-50 border border-gray-100 text-gray-400 hover:text-gray-900 hover:bg-gray-100'
+                  ? 'bg-gray-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm'
+                  : 'bg-gray-50 dark:bg-zinc-800 border border-gray-100 dark:border-zinc-700 text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-zinc-100 hover:bg-gray-100 dark:hover:bg-zinc-700'
               }`}
             >
               {f.label}
@@ -132,7 +132,7 @@ export default function Portfolio({ lang, t }: PortfolioProps) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.92 }}
                   transition={{ duration: 0.3 }}
-                  className="group relative bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 cursor-pointer"
+                  className="group relative bg-gray-50 dark:bg-zinc-900 rounded-2xl overflow-hidden border border-gray-100 dark:border-zinc-800 cursor-pointer transition-all duration-300"
                   onClick={() => setActiveItem(project)}
                 >
                   {/* CMYK Corner Mark Decor */}
@@ -140,7 +140,7 @@ export default function Portfolio({ lang, t }: PortfolioProps) {
                   <div className="absolute bottom-0 right-0 w-2 h-2 bg-magenta-500 opacity-60 z-10" />
 
                   {/* Aspect Ratio Box with clean img and lamination-like overlay */}
-                  <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-zinc-800">
                     <img
                       src={project.imageSeedUrl}
                       alt={localized.title}
@@ -157,13 +157,13 @@ export default function Portfolio({ lang, t }: PortfolioProps) {
 
                   {/* Text Specs panel */}
                   <div className="p-6">
-                    <span className="text-[10px] font-mono tracking-widest text-gray-400 uppercase font-semibold">
+                    <span className="text-[10px] font-mono tracking-widest text-gray-400 dark:text-zinc-500 uppercase font-semibold">
                       {project.category} / {localized.client}
                     </span>
-                    <h3 className="text-base font-bold text-gray-900 mt-1 mb-1.5 group-hover:text-cyan-600 transition-colors">
+                    <h3 className="text-base font-bold text-gray-900 dark:text-zinc-50 mt-1 mb-1.5 group-hover:text-cyan-600 transition-colors">
                       {localized.title}
                     </h3>
-                    <p className="text-gray-500 text-xs line-clamp-2 leading-relaxed mb-4">
+                    <p className="text-gray-550 dark:text-zinc-400 text-xs line-clamp-2 leading-relaxed mb-4">
                       {localized.desc}
                     </p>
 
@@ -172,13 +172,13 @@ export default function Portfolio({ lang, t }: PortfolioProps) {
                       {localized.tags.slice(0, 2).map((tag, idx) => (
                         <span
                           key={idx}
-                          className="bg-gray-100 text-gray-600 font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-md"
+                          className="bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-zinc-350 font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-md"
                         >
                           {tag}
                         </span>
                       ))}
                       {localized.tags.length > 2 && (
-                        <span className="bg-gray-100 text-gray-500 font-mono text-[9px] px-1.5 py-0.5 rounded-md">
+                        <span className="bg-gray-100 dark:bg-zinc-800 text-gray-500 dark:text-zinc-400 font-mono text-[9px] px-1.5 py-0.5 rounded-md">
                           +{localized.tags.length - 2}
                         </span>
                       )}
@@ -207,7 +207,7 @@ export default function Portfolio({ lang, t }: PortfolioProps) {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="absolute inset-0 bg-gray-950/70 backdrop-blur-sm"
+                  className="absolute inset-0 bg-gray-955/80 backdrop-blur-sm"
                   onClick={() => setActiveItem(null)}
                 />
 
@@ -215,10 +215,10 @@ export default function Portfolio({ lang, t }: PortfolioProps) {
                   initial={{ opacity: 0, scale: 0.95, y: 30 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: 30 }}
-                  className="relative bg-white w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl border border-gray-100 z-10 flex flex-col md:flex-row max-h-[90vh] md:max-h-none overflow-y-auto"
+                  className="relative bg-white dark:bg-zinc-900 w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl border border-gray-100 dark:border-zinc-800 z-10 flex flex-col md:flex-row max-h-[90vh] md:max-h-none overflow-y-auto"
                 >
                   {/* Left side Image */}
-                  <div className="md:w-1/2 aspect-[4/3] md:aspect-auto bg-gray-100 relative">
+                  <div className="md:w-1/2 aspect-[4/3] md:aspect-auto bg-gray-100 dark:bg-zinc-800 relative">
                     <img
                       src={activeItem.imageSeedUrl}
                       alt={localized.title}
@@ -235,64 +235,64 @@ export default function Portfolio({ lang, t }: PortfolioProps) {
                   <div className="md:w-1/2 p-6 sm:p-8 flex flex-col justify-between">
                     <div>
                       {/* Header info */}
-                      <div className="flex items-center justify-between mb-4 border-b border-gray-100 pb-4">
+                      <div className="flex items-center justify-between mb-4 border-b border-gray-100 dark:border-zinc-800 pb-4">
                         <div>
-                          <span className="block text-[10px] font-mono tracking-wider text-gray-400 uppercase leading-none">
+                          <span className="block text-[10px] font-mono tracking-wider text-gray-400 dark:text-zinc-555 uppercase leading-none">
                             {t.portfolioCaseLabel}
                           </span>
-                          <h4 className="text-xl font-extrabold text-gray-900 mt-1">
+                          <h4 className="text-xl font-extrabold text-gray-900 dark:text-zinc-50 mt-1">
                             {localized.title}
                           </h4>
                         </div>
                         <button
                           onClick={() => setActiveItem(null)}
-                          className="p-1 px-2.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-600 transition-colors text-xs font-bold"
+                          className="p-1 px-2.5 rounded-lg bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 text-gray-605 dark:text-zinc-300 transition-colors text-xs font-bold"
                         >
                           ✕
                         </button>
                       </div>
 
                       {/* Metadata indicators */}
-                      <div className="grid grid-cols-2 gap-3 mb-6 bg-gray-50 p-3 rounded-2xl text-xs font-medium">
+                      <div className="grid grid-cols-2 gap-3 mb-6 bg-gray-50 dark:bg-zinc-800/40 p-3 rounded-2xl text-xs font-medium text-gray-700 dark:text-zinc-300">
                         <div>
-                          <span className="block text-[9px] font-mono uppercase text-gray-400">{t.portfolioClientAccount}</span>
-                          <span className="text-gray-800">{localized.client}</span>
+                          <span className="block text-[9px] font-mono uppercase text-gray-400 dark:text-zinc-500">{t.portfolioClientAccount}</span>
+                          <span className="text-gray-800 dark:text-zinc-200">{localized.client}</span>
                         </div>
                         <div>
-                          <span className="block text-[9px] font-mono uppercase text-gray-400 font-semibold text-magenta-500">{t.portfolioPressPriority}</span>
-                          <span className="text-gray-800">{t.portfolioCompletedStatus}</span>
+                          <span className="block text-[9px] font-mono uppercase text-gray-455 dark:text-zinc-505 font-semibold text-magenta-500">{t.portfolioPressPriority}</span>
+                          <span className="text-gray-805 dark:text-zinc-200">{t.portfolioCompletedStatus}</span>
                         </div>
                       </div>
 
                       {/* Description text */}
                       <div className="mb-6 space-y-2">
-                        <span className="block text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
+                        <span className="block text-[10px] font-mono font-bold text-gray-400 dark:text-zinc-555 uppercase tracking-widest">
                           {t.portfolioProjectSynopsis}
                         </span>
-                        <p className="text-gray-600 text-sm leading-relaxed">
+                        <p className="text-gray-655 dark:text-zinc-355 text-sm leading-relaxed">
                           {localized.desc}
                         </p>
                       </div>
 
                       {/* Technical Specifications */}
-                      <div className="mb-6 space-y-2 bg-cyan-50/40 p-4 rounded-xl border border-cyan-100/30">
-                        <span className="block text-[10px] font-mono font-bold text-cyan-700 uppercase tracking-widest flex items-center">
+                      <div className="mb-6 space-y-2 bg-cyan-50/40 dark:bg-cyan-950/20 p-4 rounded-xl border border-cyan-100/30 dark:border-cyan-900/10">
+                        <span className="block text-[10px] font-mono font-bold text-cyan-705 dark:text-cyan-400 uppercase tracking-widest flex items-center">
                           <Settings className="w-3.5 h-3.5 mr-1 text-cyan-500" />
                           {t.portfolioPressSpecs}
                         </span>
-                        <p className="text-gray-700 text-xs font-mono">
+                        <p className="text-gray-700 dark:text-zinc-300 text-xs font-mono">
                           {localized.specs}
                         </p>
                       </div>
                     </div>
 
                     {/* Footer tags & close act */}
-                    <div className="flex flex-wrap gap-1 border-t border-gray-100 pt-5 mt-4 items-center justify-between">
+                    <div className="flex flex-wrap gap-1 border-t border-gray-100 dark:border-zinc-850 pt-5 mt-4 items-center justify-between">
                       <div className="flex flex-wrap gap-1">
                         {localized.tags.map((tg, idx) => (
                           <span
                             key={idx}
-                            className="bg-gray-100 text-gray-500 font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded"
+                            className="bg-gray-100 dark:bg-zinc-800 text-gray-550 dark:text-zinc-350 font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded"
                           >
                             {tg}
                           </span>
@@ -300,7 +300,7 @@ export default function Portfolio({ lang, t }: PortfolioProps) {
                       </div>
                       <button
                         onClick={() => setActiveItem(null)}
-                        className="text-xs font-semibold text-white bg-gray-900 hover:bg-gray-800 px-4.5 py-2 rounded-full cursor-pointer transition-colors"
+                        className="text-xs font-semibold text-white dark:text-zinc-950 bg-gray-900 dark:bg-zinc-100 hover:bg-gray-800 dark:hover:bg-white px-4.5 py-2 rounded-full cursor-pointer transition-colors"
                       >
                         {t.portfolioCloseBtn}
                       </button>

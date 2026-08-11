@@ -5,8 +5,10 @@ import Services from './components/Services';
 import Portfolio from './components/Portfolio';
 import QuoteForm from './components/QuoteForm';
 import QuotesHistory from './components/QuotesHistory';
-import { QuoteRequest } from './types';
+import { QuoteRequest, ServiceItem } from './types';
 import { Language, translations } from './translations';
+import { servicesData } from './data';
+import { useAuth } from './context/AuthContext.tsx';
 import {
   Printer,
   Mail,
@@ -18,29 +20,102 @@ import {
   Globe,
   Instagram,
   Facebook,
-  Linkedin
+  Linkedin,
+  Send
 } from 'lucide-react';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      const savedTheme = localStorage.getItem('sola_print_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    } catch (e) {
+      return 'light';
+    }
+  });
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('sola_print_theme', theme);
+    } catch (e) {
+      console.error('Failed to write theme to localStorage:', e);
+    }
+    
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [theme]);
+
   const [activeSection, setActiveSection] = useState('hero');
   const [preselectedServiceId, setPreselectedServiceId] = useState<string | null>(null);
   const [localQuotes, setLocalQuotes] = useState<QuoteRequest[]>([]);
   const [isTrackerOpen, setIsTrackerOpen] = useState(false);
+  const [services, setServices] = useState<ServiceItem[]>(() => {
+    try {
+      const stored = localStorage.getItem('sola_print_services');
+      return stored ? JSON.parse(stored) : servicesData;
+    } catch (e) {
+      return servicesData;
+    }
+  });
+
+  const handleServicesChange = (updated: ServiceItem[]) => {
+    setServices(updated);
+    try {
+      localStorage.setItem('sola_print_services', JSON.stringify(updated));
+    } catch (e) {
+      console.error('Failed to write services to localStorage:', e);
+    }
+  };
 
   const t = translations[lang];
 
-  // Load quotes from localStorage on boot
+  const { user, token, loading: authLoading } = useAuth();
+  
+  // Load quotes from either Cloud SQL or local storage
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem('sola_print_quotes');
-      if (stored) {
-        setLocalQuotes(JSON.parse(stored));
+    const fetchCloudQuotes = async () => {
+      if (token) {
+        try {
+          const res = await fetch('/api/quotes', {
+            headers: {
+              'Authorization': `Bearer ${token}`
+            }
+          });
+          if (res.ok) {
+            const data = await res.json();
+            setLocalQuotes(data);
+          }
+        } catch (e) {
+          console.error('Failed to load quotes from Cloud SQL:', e);
+        }
+      } else {
+        // Fallback to local storage if user is anonymous
+        try {
+          const stored = localStorage.getItem('sola_print_quotes');
+          if (stored) {
+            setLocalQuotes(JSON.parse(stored));
+          } else {
+            setLocalQuotes([]);
+          }
+        } catch (e) {
+          console.error('Failed to restore localStorage quotation keys:', e);
+        }
       }
-    } catch (e) {
-      console.error('Failed to restore localStorage quotation keys:', e);
+    };
+    
+    if (!authLoading) {
+      fetchCloudQuotes();
     }
-  }, []);
+  }, [token, authLoading]);
 
   // Section observer to trigger navbar state dynamically on scroll
   useEffect(() => {
@@ -88,7 +163,7 @@ export default function App() {
     handleNavigate('quote');
   };
 
-  const handleQuoteSubmitted = (newQuote: QuoteRequest) => {
+  const handleQuoteSubmitted = async (newQuote: QuoteRequest) => {
     const updated = [newQuote, ...localQuotes];
     setLocalQuotes(updated);
     try {
@@ -96,9 +171,24 @@ export default function App() {
     } catch (e) {
       console.error('Failed to write request parameters to localStorage:', e);
     }
+
+    if (token) {
+      try {
+        await fetch('/api/quotes', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(newQuote)
+        });
+      } catch (e) {
+        console.error('Failed syncing new estimate to Cloud SQL:', e);
+      }
+    }
   };
 
-  const handleClearQuotes = () => {
+  const handleClearQuotes = async () => {
     if (confirm(t.trackerConfirmClearMessage || 'Are you sure you want to delete all local estimate history?')) {
       setLocalQuotes([]);
       try {
@@ -106,11 +196,24 @@ export default function App() {
       } catch (e) {
         console.error('Failed clearing localStorage database:', e);
       }
+
+      if (token) {
+        try {
+          await fetch('/api/quotes/clear', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${token}`
+            }
+          });
+        } catch (e) {
+          console.error('Failed clearing client history in Cloud SQL:', e);
+        }
+      }
     }
   };
 
   return (
-    <div className="min-h-screen bg-white relative selection:bg-cyan-500 selection:text-white">
+    <div className="min-h-screen bg-white dark:bg-zinc-950 text-gray-900 dark:text-zinc-100 relative selection:bg-cyan-500 selection:text-white transition-colors duration-300">
       {/* Premium Header Menu */}
       <Header
         activeSection={activeSection}
@@ -120,6 +223,8 @@ export default function App() {
         lang={lang}
         onLanguageChange={setLang}
         t={t}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       {/* Main View Sections */}
@@ -136,6 +241,8 @@ export default function App() {
           onSelectServiceForQuote={handleSelectServiceForQuote} 
           lang={lang}
           t={t}
+          services={services}
+          onServicesChange={handleServicesChange}
         />
 
         {/* Gallery Design Works Portfolio */}
@@ -151,6 +258,7 @@ export default function App() {
           onClearPreselection={() => setPreselectedServiceId(null)}
           lang={lang}
           t={t}
+          services={services}
         />
       </main>
 
@@ -252,7 +360,11 @@ export default function App() {
                 </div>
                 <div className="flex items-center space-x-2">
                   <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>+1 (800) 555-SOLA (7652)</span>
+                  <a href="tel:0912331412" className="hover:text-cyan-400 transition-colors font-bold">0912331412</a>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Send className="w-4 h-4 text-cyan-400 shrink-0 transform -rotate-12 animate-pulse" />
+                  <a href="https://t.me/selaTG" target="_blank" rel="noopener noreferrer" className="hover:text-magenta-400 transition-colors font-bold">Telegram: @selaTG</a>
                 </div>
               </div>
             </div>

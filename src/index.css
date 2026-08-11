@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
+@variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -12,9 +14,8 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: #fafafa;
-  color: #171717;
   overflow-x: hidden;
+  @apply bg-neutral-50 text-neutral-900 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50;
 }
 
 /* CMYK Dot background pattern for printing aesthetics */
@@ -27,7 +28,14 @@ body {
   opacity: 0.05;
 }
 
+.dark .cmyk-pattern {
+  background-image: radial-gradient(#ffffff 1px, transparent 0),
+                    radial-gradient(#22d3ee 1.5px, transparent 0),
+                    radial-gradient(#f472b6 1.5px, transparent 0);
+  opacity: 0.03;
+}
+
 .cmyk-dot-c { @apply text-cyan-400 font-extrabold; }
 .cmyk-dot-m { @apply text-magenta-500 font-extrabold; }
 .cmyk-dot-y { @apply text-yellow-400 font-extrabold; }
-.cmyk-dot-k { @apply text-gray-900 font-extrabold; }
+.cmyk-dot-k { @apply text-gray-900 dark:text-zinc-50 font-extrabold; }

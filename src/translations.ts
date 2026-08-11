@@ -1,5 +1,14 @@
 export type Language = 'en' | 'am';
 
+export const formatPrice = (priceInUsd: number, lang: Language): string => {
+  if (lang === 'am') {
+    // 1 USD = 120 ETB conversion
+    const ethPrice = priceInUsd * 120;
+    return `${ethPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ብር`;
+  }
+  return `$${priceInUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+};
+
 export interface TranslationSchema {
   // Navigation
   navHome: string;
@@ -130,6 +139,10 @@ export interface TranslationSchema {
   trackerClearBtn: string;
   trackerReturnBtn: string;
   trackerConfirmClearMessage: string;
+  trackerExportPdfBtn: string;
+  authSignInBtn: string;
+  authSignOutBtn: string;
+  authCloudBackupLabel: string;
 
   // Footer
   footerDescription: string;
@@ -270,6 +283,10 @@ export const translations: Record<Language, TranslationSchema> = {
     trackerClearBtn: 'Clear Estimator Log',
     trackerReturnBtn: 'Return to Dashboard',
     trackerConfirmClearMessage: 'Are you sure you want to delete all local estimate history?',
+    trackerExportPdfBtn: 'Export PDF',
+    authSignInBtn: 'Sign In with Google',
+    authSignOutBtn: 'Sign Out',
+    authCloudBackupLabel: 'Cloud SQL Syncing',
 
     footerDescription: 'Sola Printing, Design & Advertising is a premier physical production studio specializing in luxurious vector asset compilation, state-of-the-art paper engineering for packaging, and massive structural brand banners.',
     footerQuickLinksTitle: 'Jump To Section',
@@ -407,6 +424,10 @@ export const translations: Record<Language, TranslationSchema> = {
     trackerClearBtn: 'የክትትል የታሪክ ዝርዝርን አጥፋ',
     trackerReturnBtn: 'ወደ ዋናው ገጽ ተመለስ',
     trackerConfirmClearMessage: 'እርግጠኛ ነዎት ሁሉንም የአገር ውስጥ የክትትል ታሪክ ማጥፋት ይፈልጋሉ?',
+    trackerExportPdfBtn: 'ፒዲኤፍ (PDF) አውርድ',
+    authSignInBtn: 'በGoogle ይግቡ',
+    authSignOutBtn: 'ውጣ',
+    authCloudBackupLabel: 'ደመና (Cloud SQL) ማመሳሰል',
 
     footerDescription: 'ሶላ ማተሚያ፣ ዲዛይን እና ማስታወቂያ ከፍተኛ ጥራት ያላቸውን ማሸጊያዎችን፣ የንግድ ካርዶችን፣ መጽሃፎችን እና ግዙፍ የማስታወቂያ ሰሌዳዎችን በማተም እና የተዋቡ የቬክተር ዲዛይን ስራዎችን በማዘጋጀት ግንባር ቀደም የስራ ስቱዲዮ ነው።',
     footerQuickLinksTitle: 'አቋራጭ ሊንኮች',

@@ -13,6 +13,10 @@ export interface ServiceItem {
     turnaroundTimes: string[];
     defaultSizes: string[];
   };
+  titleAm?: string;
+  descAm?: string;
+  featuresAm?: string[];
+  artworkUrl?: string;
 }
 
 export interface PortfolioItem {
